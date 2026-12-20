@@ -7,29 +7,23 @@ app.use(express.json())
 
 app.post("/todo", async (req, res) => {
 
-    const  title  = req.body.title;
-    
+    const title = req.body.title;
+
     console.log("Request body:", req.body);
-    console.log("Request body: not");
 
-     if (!title) {
-            return res.status(400).json({
-                message: "Title is required"
-            });
-        }
-    // create
-    try{
-
-        const todo = await TodoModel.create({ title })
-        
-        res.status(200).json({
-            message: "successfully created"
-        })
-    }catch(e){
-        res.status(500).json({
-            message: e
-        })
+    if (!title) {
+        return res.status(400).json({
+            message: "Title is required"
+        });
     }
+
+    // create
+
+    const todo = await TodoModel.create({ title })
+
+    res.status(200).json({
+        message: "successfully created"
+    })
 })
 
 app.get("/todos", async (req, res) => {
@@ -43,23 +37,57 @@ app.get("/todos", async (req, res) => {
     })
 })
 
-app.delete("/todo", async (req, res) => {
-    const { title } = req.body;
+app.delete("/todo/:id", async (req, res) => {
     // create
 
-    const todo = await TodoModel.findByIdAndDelete({ title })
+    try {
+        const todo = await TodoModel.findByIdAndDelete(req.params.id);
 
-    res.status(200).json({
-        message: "successfully delete",
-        todo
-    })
+        if (!todo) {
+            return res.status(404).json({
+                message: "Todo not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Successfully deleted",
+            todo
+        });
+    } catch (error) {
+        res.status(400).json({
+            message: "Invalid todo ID"
+        });
+    }
 })
 
+app.patch("/todo/:id", async (req, res) => {
+    const { title } = req.body;
+    try {
+        const todo = await TodoModel.findByIdAndUpdate(
+            req.params.id,
+            { title },
+            { new: true }
+        );
+        if (!todo) {
+            return res.status(404).json({
+                message: "Todo not found"
+            })
+        }
+        res.status(200).json({
+            message: "succuessfully updated",
+            todo
+        });
+    } catch (error) {
+        res.status(400).json({
+            message: "Invalid todo Id or update data"
+        })
+    }
+})
 
-async function  main() {
+async function main() {
     await mongoose.connect(MONGO_URL);
-    console.log("databse is connected")   
-    app.listen(3000, () => console.log("...running"));
+    console.log("databse is connected")
+    app.listen(3001, () => console.log("...running"));
 }
 
 main();

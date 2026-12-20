@@ -1,39 +1,21 @@
-# Todo Application
+# bun-react-tailwind-shadcn-template
 
-Create a simple Todo application that stores tasks in in-memory storage.
+To install dependencies:
 
-### Setup Instructions
+```bash
+bun install
+```
 
-#### 1. Backend Setup
+To start a development server:
 
-1. Navigate to the backend folder:
-   ```bash
-   cd week-6/6.1-todo/backend
-   ```
+```bash
+bun dev
+```
 
-2. Install the required dependencies:
-   ```bash
-   npm install
-   ```
+To run for production:
 
-#### 2. Frontend Setup
+```bash
+bun start
+```
 
-1. Navigate to the frontend folder:
-   ```bash
-   cd week-6/6.1-todo/frontend
-   ```
-
-2. Install the required dependencies:
-   ```bash
-   npm install
-   ```
-
-
-
-### Reference UI
-
-Here’s UI design:
-
-![Todo UI](https://utfs.io/f/A8JZzw0Laf9jp4VFakqoEuvQ9dYF0XtUT6VqmJnPbMeNLCig)
-
-> **Note**: Please don’t copy directly. Create a unique and user-friendly design that fits the application’s purpose.
+This project was created using `bun init` in bun v1.4.2. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

@@ -1,7 +1,7 @@
 import mongoose, { model, Schema } from "mongoose";
 
 const todoSchema = new Schema({
-    _id: mongoose.Types.ObjectId,
+    // _id: mongoose.Types.ObjectId,
     title: {
         type: String,
         required: true
