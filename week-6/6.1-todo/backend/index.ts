@@ -4,6 +4,10 @@ import { MONGO_URL } from "./config";
 import mongoose from "mongoose";
 const app = express();
 app.use(express.json())
+import cors from "cors";
+app.use(cors({
+  origin: "http://localhost:3000",
+}));
 
 app.post("/todo", async (req, res) => {
 
